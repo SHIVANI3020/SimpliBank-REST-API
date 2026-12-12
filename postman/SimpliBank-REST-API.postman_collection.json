@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "SimpliBank REST API",
+    "description": "Requests for the SimpliBank v2 Spring Boot REST API. Start the app first (it runs on http://localhost:8080). Change the account numbers and PINs to match your own data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "1 Create account (expect 201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"accountHolder\":\"Demo User\",\"pin\":\"1234\",\"initialDeposit\":1000}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts",
+          "host": ["{{base_url}}"],
+          "path": ["accounts"]
+        }
+      }
+    },
+    {
+      "name": "2 Get balance (expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/balance",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "balance"]
+        }
+      }
+    },
+    {
+      "name": "3 Deposit (expect 200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":500}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/deposit",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "deposit"]
+        }
+      }
+    },
+    {
+      "name": "4 Withdraw - correct PIN (expect 200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":100,\"pin\":\"1234\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/withdraw",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "withdraw"]
+        }
+      }
+    },
+    {
+      "name": "5 Withdraw - wrong PIN (expect 401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":100,\"pin\":\"9999\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/withdraw",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "withdraw"]
+        }
+      }
+    },
+    {
+      "name": "6 Withdraw - insufficient funds (expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":999999,\"pin\":\"1234\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/withdraw",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "withdraw"]
+        }
+      }
+    },
+    {
+      "name": "7 Transfer (expect 200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccount\":\"SB275261\",\"toAccount\":\"SB1001\",\"amount\":50,\"pin\":\"1234\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{base_url}}/accounts/transfer",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "transfer"]
+        }
+      }
+    },
+    {
+      "name": "8 Transaction history (expect 200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts/SB275261/transactions",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "SB275261", "transactions"]
+        }
+      }
+    },
+    {
+      "name": "9 Account not found (expect 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/accounts/XXXX/balance",
+          "host": ["{{base_url}}"],
+          "path": ["accounts", "XXXX", "balance"]
+        }
+      }
+    }
+  ]
+}
